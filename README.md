@@ -1,5 +1,7 @@
 # BodyCT Deep — 3DBodyCT-Segment
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25150053.svg)](https://doi.org/10.5281/zenodo.25150053)
+
 CT body composition segmentation using PyTorch. A 2D U-Net takes three adjacent axial CT slices as input and predicts the segmentation of the center slice (a 2.5D approach).
 
 This guide describes how to train a model on your own data and apply the trained model to unseen CT volumes. Datasets and pretrained weights are not included in this repository.
