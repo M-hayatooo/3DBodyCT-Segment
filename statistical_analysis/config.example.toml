@@ -1,0 +1,15 @@
+# Copy this file to config.toml and set the paths to the data files.
+# Relative paths are resolved against the directory containing this file.
+# The data files are not distributed with this repository (see README.md).
+
+[paths]
+# One row per examination-CT pair (3,608 rows); health-checkup variables and CT-derived fat volumes.
+analysis_dataset = "data/analysis_dataset.csv"
+# Single-slice VAT/SAT areas at vertebral levels L1-L5 for each CT.
+slice_measurements = "data/slice_measurements.csv"
+# CT-derived fat volumes for all processed 2023 CT examinations (used for the selection-bias analysis).
+all_ct_measurements = "data/all_ct_measurements.csv"
+# DICOM-derived acquisition and reconstruction parameters (one record per series).
+scan_parameters = "data/scan_parameters.csv"
+# Updated DICOM extract including private reconstruction tags.
+scan_parameters_private = "data/scan_parameters_private.csv"

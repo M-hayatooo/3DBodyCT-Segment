@@ -1,0 +1,4 @@
+config.toml
+outputs/
+data/
+__pycache__/

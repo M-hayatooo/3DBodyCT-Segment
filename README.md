@@ -60,7 +60,7 @@ Keep test patients separate from training patients, including any repeat examina
 
 ## Training
 
-Set the `data_root` assignment in `train.py` to your dataset directory (for example, `/path/to/Fat`) before running training. The current code uses `/home/toru/BodyDATA/<mode>`, with `Muscle_2` as the directory name for `Muscle2`.
+Set the `data_root` assignment in `train.py` to your dataset directory (for example, `/path/to/Fat`) before running training. The code expects one directory per mode under a common data root (`/path/to/data/<mode>`), with `Muscle_2` as the directory name for `Muscle2`.
 
 Train a fat segmentation model:
 
@@ -130,6 +130,28 @@ python test.py \
 The reference mask is resampled to the prediction grid with nearest-neighbor interpolation. Metrics cover only that field of view; anatomy cropped during preprocessing is not evaluated. A class absent from both masks is reported as `NaN`.
 
 Use independently annotated test patients that were not used for training or parameter selection. The evaluation assumes complete reference annotations over the prediction field of view. Partially annotated volumes require a separate evaluation restricted to annotated slices or regions. Inspect predictions alongside CT images and report per-class results across the held-out test set.
+
+## Statistical analysis
+
+The [`statistical_analysis/`](statistical_analysis/) directory contains the Python scripts used for the statistical analyses in the manuscript. Starting from the analysis dataset (examination–CT pairs after linkage of health-checkup records and CT-derived measurements), they reproduce the following items:
+
+| Script | Manuscript items |
+| --- | --- |
+| `01_age_sex_descriptives.py` | Table 1, Figure 2, Supplementary Tables S9 and S10 |
+| `02_correlations_bootstrap.py` | Tables 3, 4, and 5; Supplementary Table S3 |
+| `03_discordance_figures.py` | Figures 3 and 4; Supplementary Figures S2 and S4 |
+| `04_discordance_thresholds.py` | Supplementary Tables S4 and S5; Supplementary Figure S3 |
+| `05_age_vat_regression.py` | Supplementary Table S2; Supplementary Figure S1 |
+| `06_scan_parameters.py` | Supplementary Table S1 |
+| `07_selection_bias.py` | Supplementary Tables S6, S7, and S8 |
+
+The participant-grouped five-fold cross-validation reported in Table 2 is implemented in `5fold_test.py` in the repository root.
+
+The statistical analysis uses a separate environment (Python 3.13.1, without PyTorch). The individual-level data are not included. See [`statistical_analysis/README.md`](statistical_analysis/README.md) for the requirements, the expected input files, and usage.
+
+## License
+
+This repository is released under the [MIT License](LICENSE).
 
 ## Local files
 

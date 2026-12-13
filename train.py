@@ -65,7 +65,7 @@ def main():
 
     data_mode = "Muscle_2" if opt.mode == "Muscle2" else opt.mode
     label_pattern = "*_label.nii.gz" if opt.mode == "Muscle2" else f"*_{opt.mode}.nii.gz"
-    data_root = f"/home/toru/BodyDATA/{data_mode}"
+    data_root = f"/path/to/data/{data_mode}"  # set to your dataset root
     found_vpathes = sorted(glob.glob(f"{data_root}/**/*_voxel.nii.gz", recursive=True))  # [:10]
     found_lpathes = sorted(glob.glob(f"{data_root}/**/{label_pattern}", recursive=True))  # [:10]
 
